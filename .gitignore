@@ -32,3 +32,6 @@ desktop.ini
 # Original CV and photo. The CV contains private details (date of birth,
 # phone number), so the raw source files are kept out of the public repository.
 source-material/
+
+# Local Claude Code instructions (kept on the VPS, not published)
+CLAUDE.md
