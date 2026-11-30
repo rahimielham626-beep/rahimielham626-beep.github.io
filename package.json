@@ -1,0 +1,38 @@
+{
+  "name": "elham-rahimi-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal website of Elham (伊丽) Rahimi — Chinese interpreter, international trade specialist and product manager.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "generate:map": "node scripts/generate-world-dots.mjs",
+    "generate:images": "node scripts/optimize-images.mjs",
+    "format": "prettier --write \"src/**/*.{js,css}\" \"scripts/**/*.mjs\" index.html",
+    "generate:cv": "node scripts/generate-cv.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource/ma-shan-zheng": "^5.3.1",
+    "@fontsource/noto-serif-sc": "^5.3.1",
+    "@fontsource/vazirmatn": "^5.3.0",
+    "gsap": "^3.15.1",
+    "hanzi-writer": "^3.7.3",
+    "lenis": "^1.3.29",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@fontsource/noto-sans-sc": "^5.3.1",
+    "d3-geo": "^3.1.2",
+    "hanzi-writer-data": "^2.0.1",
+    "playwright-core": "^1.65.1",
+    "prettier": "^3.10.1",
+    "sharp": "^0.35.6",
+    "topojson-client": "^3.1.0",
+    "vite": "^8.4.0",
+    "world-atlas": "^2.0.2"
+  }
+}

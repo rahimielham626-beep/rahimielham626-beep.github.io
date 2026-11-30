@@ -1,0 +1,95 @@
+/* Scroll-reveal states, split text and marquee */
+
+/* Initial hidden state — only when the motion system is running. */
+.has-motion [data-reveal] {
+  opacity: 0;
+}
+
+.has-motion [data-reveal='words'] {
+  opacity: 1;
+  visibility: hidden;
+}
+
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Room for descenders and italic overhang inside the clipping mask. */
+  padding: 0.08em 0.06em 0.2em;
+  margin: -0.08em -0.06em -0.2em;
+}
+
+.w__i {
+  display: inline-block;
+  will-change: transform;
+}
+
+.marquee {
+  position: relative;
+  z-index: var(--z-content);
+  display: grid;
+  gap: 0.6rem;
+  padding-block: clamp(1.6rem, 3.5vw, 3rem);
+  background: var(--ink-950);
+  border-block: 1px solid var(--line);
+  overflow: hidden;
+  user-select: none;
+}
+
+.marquee__row {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 46s) linear infinite;
+}
+
+.marquee__row--reverse {
+  animation-direction: reverse;
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  padding-right: clamp(1.25rem, 3vw, 2.75rem);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.2vw, 4.6rem);
+  font-weight: 340;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--paper-100);
+}
+
+.marquee__item:nth-child(even) {
+  font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243, 236, 221, 0.55);
+}
+
+.marquee__item[lang='zh'] {
+  font-family: var(--font-brush);
+  font-style: normal;
+  color: var(--vermilion-500);
+  -webkit-text-stroke: 0;
+}
+
+.marquee__item::after {
+  content: '';
+  width: 0.22em;
+  height: 0.22em;
+  border-radius: 50%;
+  background: var(--gold-400);
+  flex: none;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

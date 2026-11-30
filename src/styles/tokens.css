@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Design tokens — "Ink & Vermilion"
+   Ink black, rice-paper cream, cinnabar seal red, gold leaf and a turquoise
+   reserved for the Turquoise Jackal venture.
+   ========================================================================== */
+
+:root {
+  /* Ink */
+  --ink-950: #0a0908;
+  --ink-900: #100f0d;
+  --ink-850: #151311;
+  --ink-800: #1c1a17;
+  --ink-700: #2a2722;
+  --ink-600: #3d3930;
+
+  /* Paper */
+  --paper-50: #faf6ec;
+  --paper-100: #f3ecdd;
+  --paper-200: #ebe2cf;
+  --paper-300: #d9cfb9;
+
+  /* Stone (muted text) */
+  --stone-300: #b9b1a1;
+  --stone-400: #a39a88;
+  --stone-500: #7d7566;
+
+  /* Accents */
+  --vermilion-400: #f2613f;
+  --vermilion-500: #e0432a;
+  --vermilion-600: #bd3019;
+  --gold-300: #ecd49c;
+  --gold-400: #d9b36a;
+  --gold-500: #b98f43;
+  --jade-300: #7fe7f1;
+  --jade-400: #1fc8dc;
+  --jade-500: #0fa3b6;
+
+  /* Typography */
+  --font-display:
+    'Fraunces Variable', 'Vazirmatn', 'Noto Serif SC', 'Songti SC', Georgia, 'Times New Roman',
+    serif;
+  --font-body:
+    'Manrope Variable', 'Vazirmatn', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Noto Sans SC', system-ui, -apple-system, 'Segoe UI', 'Noto Serif SC', sans-serif;
+  --font-brush: 'Ma Shan Zheng', 'Noto Serif SC', 'Kaiti SC', KaiTi, serif;
+  --font-cjk-serif: 'Noto Serif SC', 'Songti SC', SimSun, serif;
+
+  --step--1: clamp(0.78rem, 0.75rem + 0.12vw, 0.86rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.15rem, 1.05rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.45rem, 1.2rem + 1.1vw, 2.15rem);
+  --step-3: clamp(1.9rem, 1.35rem + 2.5vw, 3.5rem);
+  --step-4: clamp(2.5rem, 1.5rem + 4.6vw, 5.5rem);
+  --step-5: clamp(4.2rem, 1rem + 10.4vw, 11rem);
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
+  --section-y: clamp(5.5rem, 12vw, 11.5rem);
+  --max-width: 1480px;
+  --header-h: 4.75rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 0.25s;
+  --dur: 0.6s;
+  --dur-slow: 1.1s;
+
+  /* Layers */
+  --z-scene: 1;
+  --z-content: 2;
+  --z-header: 50;
+  --z-menu: 60;
+  --z-grain: 90;
+  --z-cursor: 100;
+  --z-preloader: 200;
+}
+
+/* --------------------------------------------------------------------------
+   Themes — applied per section through [data-theme]
+   -------------------------------------------------------------------------- */
+
+:root,
+[data-theme='ink'] {
+  --bg: var(--ink-950);
+  --surface: var(--ink-850);
+  --surface-2: var(--ink-800);
+  --fg: var(--paper-100);
+  --fg-muted: var(--stone-300);
+  --fg-faint: var(--stone-500);
+  --line: rgba(243, 236, 221, 0.13);
+  --line-strong: rgba(243, 236, 221, 0.28);
+  --accent: var(--vermilion-500);
+  --accent-fg: #fff6ee;
+  --accent-2: var(--gold-400);
+  color-scheme: dark;
+}
+
+[data-theme='paper'] {
+  --bg: #efe7d5;
+  --surface: #f7f1e2;
+  --surface-2: #e6dcc6;
+  --fg: #15120f;
+  --fg-muted: #51493d;
+  --fg-faint: #857c6c;
+  --line: rgba(21, 18, 15, 0.14);
+  --line-strong: rgba(21, 18, 15, 0.32);
+  --accent: var(--vermilion-600);
+  --accent-fg: #fff6ee;
+  --accent-2: #8d6b24;
+  color-scheme: light;
+}
+
+[data-theme='jade'] {
+  --bg: #051416;
+  --surface: #0a2226;
+  --surface-2: #0e2d32;
+  --fg: #e9f8f8;
+  --fg-muted: #9dc0c2;
+  --fg-faint: #5f8386;
+  --line: rgba(127, 231, 241, 0.16);
+  --line-strong: rgba(127, 231, 241, 0.36);
+  --accent: var(--jade-400);
+  --accent-fg: #021012;
+  --accent-2: var(--jade-300);
+  color-scheme: dark;
+}

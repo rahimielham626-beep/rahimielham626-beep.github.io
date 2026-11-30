@@ -1,0 +1,270 @@
+/* Expertise — pinned "six characters" stage */
+
+.glyphs {
+  padding-bottom: 0;
+}
+
+.glyphs .section-head {
+  margin-bottom: clamp(1rem, 4vw, 3rem);
+}
+
+.glyphs__track {
+  /* One viewport for the pinned stage plus scroll distance per character. */
+  height: calc(100vh + var(--steps) * 78vh);
+  height: calc(100svh + var(--steps) * 78svh);
+}
+
+/* Sticky elements form a stacking context: lift it above the canvas. The stage
+   itself is transparent, so the particles show through between the panels. */
+.glyphs__stage {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-content);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  height: 100vh;
+  height: 100svh;
+  padding-top: var(--header-h);
+  overflow: hidden;
+}
+
+.glyphs__layout {
+  display: grid;
+  min-height: 0;
+}
+
+.glyphs__figure {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+/* Shown only when the particle scene is not available. */
+.glyphs__fallback {
+  display: none;
+  font-family: var(--font-brush);
+  font-size: clamp(11rem, 34vw, 26rem);
+  line-height: 1;
+  color: var(--paper-100);
+  text-shadow: 0 0 6rem rgba(217, 179, 106, 0.35);
+}
+
+.no-webgl .glyphs__fallback {
+  display: block;
+}
+
+.glyphs__panels {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 0;
+}
+
+.glyph-panel {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: clamp(0.7rem, 1.6vh, 1.25rem);
+  align-content: center;
+  max-width: 34rem;
+  opacity: 0;
+  transform: translateY(2.5rem);
+  transition:
+    opacity 0.55s var(--ease-out),
+    transform 0.9s var(--ease-out);
+  pointer-events: none;
+}
+
+.glyph-panel.is-past {
+  transform: translateY(-2.5rem);
+}
+
+.glyph-panel.is-active {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.18s;
+  pointer-events: auto;
+}
+
+.glyph-panel__index {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-style: italic;
+  color: var(--vermilion-500);
+}
+
+.glyph-panel__index span {
+  color: var(--fg-faint);
+}
+
+.glyph-panel__glyph {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.glyph-panel__char {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.6rem;
+  font-family: var(--font-brush);
+  font-size: 2.1rem;
+  line-height: 1;
+  color: var(--gold-300);
+  background: rgba(16, 15, 13, 0.55);
+}
+
+.glyph-panel__reading {
+  display: grid;
+  line-height: 1.3;
+}
+
+.glyph-panel__pinyin {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--paper-100);
+}
+
+.glyph-panel__meaning {
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+}
+
+.glyph-panel__title {
+  font-size: var(--step-3);
+}
+
+.glyph-panel__text {
+  color: var(--fg-muted);
+  /* The particle ribbon may drift behind the copy: keep it readable. */
+  text-shadow:
+    0 0 1.2rem var(--ink-950),
+    0 0 0.4rem var(--ink-950);
+}
+
+.glyph-panel__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.glyph-panel__points li {
+  padding: 0.42rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(16, 15, 13, 0.6);
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--paper-200);
+}
+
+/* Progress rail ----------------------------------------------------------- */
+
+.glyphs__rail {
+  display: flex;
+  gap: clamp(0.4rem, 1.2vw, 1rem);
+  padding-block: clamp(1rem, 3vh, 2rem);
+}
+
+.glyphs__tick {
+  position: relative;
+  flex: 1;
+  padding-top: 0.9rem;
+  font-family: var(--font-brush);
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  line-height: 1;
+  color: var(--fg-faint);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.4s;
+}
+
+.glyphs__tick::before,
+.glyphs__tick::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.glyphs__tick::after {
+  background: linear-gradient(90deg, var(--vermilion-500), var(--gold-400));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.glyphs__tick.is-active,
+.glyphs__tick.is-done {
+  color: var(--paper-100);
+}
+
+.glyphs__tick.is-active::after,
+.glyphs__tick.is-done::after {
+  transform: scaleX(1);
+}
+
+.glyphs__tick.is-active {
+  color: var(--gold-300);
+}
+
+@media (min-width: 48rem) {
+  .glyphs__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .glyphs__layout {
+    grid-template-rows: 34% 1fr;
+  }
+
+  .glyphs__panels {
+    align-items: start;
+  }
+
+  .glyph-panel {
+    align-content: start;
+    gap: 0.6rem;
+  }
+
+  .glyph-panel__index {
+    display: none;
+  }
+
+  .glyph-panel__char {
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1.6rem;
+  }
+
+  .glyph-panel__title {
+    font-size: var(--step-2);
+  }
+
+  .glyph-panel__text {
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .glyphs__fallback {
+    font-size: 9rem;
+  }
+}
+
+@media (max-width: 47.99rem) and (max-height: 44rem) {
+  .glyph-panel__points {
+    display: none;
+  }
+}

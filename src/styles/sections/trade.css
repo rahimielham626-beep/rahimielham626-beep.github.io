@@ -1,0 +1,345 @@
+/* Trade corridor */
+
+.trade {
+  background:
+    radial-gradient(55% 32% at 85% 22%, rgba(224, 67, 42, 0.09), transparent 70%), var(--bg);
+}
+
+/* Map --------------------------------------------------------------------- */
+
+.trade-map {
+  position: relative;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(70% 90% at 50% 40%, rgba(217, 179, 106, 0.06), transparent 70%), var(--surface);
+  overflow: hidden;
+}
+
+.trade-map__stage {
+  position: relative;
+}
+
+.trade-map__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Thousands of dots: promoted to its own layer so route animation never repaints it. */
+.trade-map__layer--land {
+  transform: translateZ(0);
+}
+
+.trade-map__land {
+  fill: none;
+  stroke: rgba(243, 236, 221, 0.3);
+  stroke-linecap: round;
+}
+
+.trade-map__route {
+  fill: none;
+  stroke: rgba(217, 179, 106, 0.4);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+
+/* A dashed copy of each route whose dashes travel from origin to destination. */
+.trade-map__flow {
+  fill: none;
+  stroke: var(--gold-300);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 46;
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+
+.trade-map.is-live .trade-map__flow {
+  opacity: 1;
+  animation: trade-flow 2.6s linear infinite;
+}
+
+@keyframes trade-flow {
+  to {
+    stroke-dashoffset: -46.1;
+  }
+}
+
+.trade-map__node {
+  fill: var(--gold-300);
+}
+
+.trade-map__place.is-primary .trade-map__node {
+  fill: var(--vermilion-500);
+  stroke: var(--paper-100);
+  stroke-width: 2.5;
+}
+
+.trade-map__pulse {
+  fill: none;
+  stroke: var(--vermilion-400);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: trade-pulse 2.6s var(--ease-out) infinite;
+}
+
+@keyframes trade-pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+
+.trade-map__label {
+  fill: var(--paper-100);
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-style: italic;
+  paint-order: stroke;
+  stroke: var(--ink-850);
+  stroke-width: 8px;
+  stroke-linejoin: round;
+}
+
+html[lang='zh-CN'] .trade-map__label {
+  font-style: normal;
+  font-weight: 600;
+}
+
+.trade-map__caption {
+  margin-top: 1rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--fg-faint);
+}
+
+/* Steps ------------------------------------------------------------------- */
+
+.trade-steps {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+}
+
+.trade-step {
+  position: relative;
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+  padding: clamp(1.4rem, 2.4vw, 2.1rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    border-color 0.5s,
+    transform 0.6s var(--ease-out);
+}
+
+/* Pointer-following highlight. */
+.trade-step::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    18rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(224, 67, 42, 0.2),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.trade-step:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-4px);
+}
+
+.trade-step:hover::before {
+  opacity: 1;
+}
+
+.trade-step__glyph {
+  position: absolute;
+  top: -0.6rem;
+  right: 0.4rem;
+  z-index: -1;
+  font-family: var(--font-brush);
+  font-size: 7.5rem;
+  line-height: 1;
+  color: var(--paper-100);
+  opacity: 0.06;
+  transition:
+    opacity 0.5s,
+    transform 0.8s var(--ease-out);
+}
+
+.trade-step:hover .trade-step__glyph {
+  opacity: 0.16;
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.trade-step__number {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-1);
+  color: var(--vermilion-500);
+}
+
+.trade-step__title {
+  font-size: var(--step-2);
+}
+
+.trade-step__text {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+
+/* Focus ------------------------------------------------------------------- */
+
+.trade-focus {
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  margin-top: clamp(3.5rem, 8vw, 7rem);
+}
+
+.trade-focus__media {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.trade-focus__media img {
+  width: 100%;
+  height: 114%;
+  margin-top: -7%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.trade-focus__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: grid;
+  gap: 0.25rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: linear-gradient(to top, rgba(10, 9, 8, 0.92), transparent);
+}
+
+.trade-focus__label {
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+}
+
+.trade-focus__title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 380;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.trade-focus__body {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.trade-focus__text {
+  font-size: var(--step-1);
+  line-height: 1.55;
+  color: var(--fg-muted);
+}
+
+.trade-industries {
+  display: grid;
+}
+
+.trade-industries li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 350;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  counter-increment: industry;
+  transition:
+    color 0.4s,
+    padding-left 0.6s var(--ease-out);
+}
+
+.trade-industries {
+  counter-reset: industry;
+}
+
+.trade-industries li::after {
+  content: '0' counter(industry);
+  font-family: var(--font-body);
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--fg-faint);
+}
+
+.trade-industries li:hover {
+  padding-left: 0.9rem;
+  color: var(--gold-300);
+}
+
+@media (min-width: 40rem) {
+  .trade-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 68rem) {
+  .trade-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 56rem) {
+  .trade-focus {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .trade-map {
+    padding: 0.75rem 0.5rem 1rem;
+  }
+
+  .trade-map__label {
+    font-size: 62px;
+    stroke-width: 12px;
+  }
+
+  .trade-map__label {
+    transform: translateY(-14px);
+  }
+}

@@ -1,0 +1,195 @@
+/* ==========================================================================
+   Reset, document defaults and typography
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--ink-600) var(--ink-950);
+  scrollbar-width: thin;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--ink-950);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 420;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+img,
+svg,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 380;
+  font-variation-settings: 'opsz' 144;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+em {
+  font-style: italic;
+}
+
+h1 em,
+h2 em,
+h3 em {
+  font-weight: 340;
+  color: var(--accent-2);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--vermilion-500);
+  color: #fff6ee;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+[lang='zh'],
+[lang='zh-CN'] {
+  letter-spacing: 0;
+}
+
+/* CJK copy: no italics (they are synthesised and look wrong), looser tracking,
+   slightly heavier display weight to match the Latin optical size. Elements
+   marked lang="en" (the name, the venture's name) keep their Latin styling. */
+html[lang='zh-CN'] em {
+  font-style: normal;
+}
+
+html[lang='zh-CN'] [lang='en'] em {
+  font-style: italic;
+}
+
+html[lang='zh-CN'] :is(h1, h2, h3, h4):not([lang='en']) {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.22;
+}
+
+html[lang='zh-CN'] body {
+  line-height: 1.85;
+}
+
+/* German compounds are long — allow hyphenation in running text. */
+html[lang='de'] p,
+html[lang='de'] li {
+  hyphens: auto;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: calc(var(--z-preloader) + 1);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--paper-100);
+  color: var(--ink-950);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

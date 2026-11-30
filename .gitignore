@@ -1,0 +1,34 @@
+# Dependencies and build output (the site is built by GitHub Actions)
+node_modules/
+dist/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Tooling scratch
+.genimg-*/
+
+# Original CV and photo. The CV contains private details (date of birth,
+# phone number), so the raw source files are kept out of the public repository.
+source-material/

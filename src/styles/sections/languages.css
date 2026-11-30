@@ -1,0 +1,216 @@
+/* Languages */
+
+.languages {
+  background:
+    radial-gradient(50% 35% at 10% 0%, rgba(217, 179, 106, 0.08), transparent 70%), var(--bg);
+}
+
+.lang-cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.lang-card {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding: clamp(1.6rem, 2.8vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.lang-card__native {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 2rem + 5vw, 6.2rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--paper-100);
+  margin-bottom: clamp(1rem, 2.5vw, 2rem);
+}
+
+.lang-card__native--zh {
+  font-family: var(--font-brush);
+  letter-spacing: 0;
+  color: var(--vermilion-500);
+}
+
+.lang-card__native--latin {
+  font-style: italic;
+  color: var(--gold-300);
+}
+
+.lang-card__native--fa {
+  font-family: 'Vazirmatn', 'Geeza Pro', 'Segoe UI', Tahoma, sans-serif;
+  letter-spacing: 0;
+  line-height: 1.25;
+  margin-top: -0.12em;
+  margin-bottom: calc(clamp(1rem, 2.5vw, 2rem) - 0.13em);
+  text-align: left;
+}
+
+.lang-card__name {
+  font-size: var(--step-2);
+}
+
+.lang-card__level {
+  font-size: 0.92rem;
+  color: var(--fg-muted);
+  min-height: 3.4em;
+}
+
+.lang-card__skills {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.lang-card__skills li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+  font-weight: 550;
+  color: var(--fg-muted);
+}
+
+.meter {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.meter i {
+  width: clamp(1.2rem, 2vw, 1.75rem);
+  height: 0.32rem;
+  border-radius: 1rem;
+  background: rgba(243, 236, 221, 0.12);
+  overflow: hidden;
+}
+
+.meter i.is-on::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--vermilion-500), var(--gold-400));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.7s var(--ease-out);
+  transition-delay: calc(0.35s + var(--n) * 0.09s);
+}
+
+.lang-card.is-visible .meter i.is-on::after,
+:root:not(.has-motion) .meter i.is-on::after {
+  transform: scaleX(1);
+}
+
+/* Chinese-name card -------------------------------------------------------- */
+
+.name-card {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  margin-top: 1rem;
+  padding: clamp(1.6rem, 4vw, 3.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(60% 120% at 100% 50%, rgba(224, 67, 42, 0.12), transparent 70%), var(--surface);
+}
+
+.name-card__copy {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.name-card__title {
+  font-size: var(--step-3);
+}
+
+.name-card__text {
+  max-width: 28rem;
+  color: var(--fg-muted);
+}
+
+.name-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.name-card__hint {
+  min-height: 1.6em;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gold-300);
+}
+
+.name-card__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.5vw, 1rem);
+  width: min(100%, 30rem);
+  justify-self: center;
+  touch-action: none;
+}
+
+/* 田字格 — the square practice grid used to learn characters. */
+.name-card__cell {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 0.5px),
+      var(--line) calc(50% - 0.5px),
+      var(--line) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 0.5px),
+      var(--line) calc(50% - 0.5px),
+      var(--line) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    rgba(10, 9, 8, 0.5);
+  cursor: crosshair;
+}
+
+.name-card__cell svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.toolkit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.toolkit .chip {
+  color: var(--paper-200);
+}
+
+@media (min-width: 52rem) {
+  .lang-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .name-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

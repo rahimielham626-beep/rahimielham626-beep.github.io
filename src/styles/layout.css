@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Page layout: container, sections, section headings, WebGL stage
+   ========================================================================== */
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--max-width));
+  margin-inline: auto;
+}
+
+/* The WebGL particle scene is one fixed canvas behind the page. Sections that
+   should reveal it stay transparent; all others are opaque and sit above it. */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scene);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-out);
+}
+
+.scene.is-ready {
+  opacity: 1;
+}
+
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: var(--z-grain);
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 1.2s steps(6) infinite;
+}
+
+@keyframes grain-shift {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 2%);
+  }
+  40% {
+    transform: translate(2%, -4%);
+  }
+  60% {
+    transform: translate(-2%, 3%);
+  }
+  80% {
+    transform: translate(4%, 1%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+  color: var(--fg);
+}
+
+/* Opaque sections cover the fixed scene. */
+.section--solid {
+  z-index: var(--z-content);
+  background: var(--bg);
+  overflow: clip;
+}
+
+/* Transparent sections: only their content is lifted above the scene. */
+.section--open > .container,
+.section--open > .section__content {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+/* -------------------------------------------------------------------------- */
+
+.section-head {
+  display: grid;
+  gap: clamp(1.25rem, 2.4vw, 2rem);
+  margin-bottom: clamp(2.75rem, 6vw, 5.5rem);
+  max-width: 62rem;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+html[lang='zh-CN'] .eyebrow {
+  letter-spacing: 0.3em;
+}
+
+.eyebrow__num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15em;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+.eyebrow__line {
+  width: clamp(2rem, 5vw, 4rem);
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.eyebrow__cn {
+  font-family: var(--font-brush);
+  font-size: 1.6em;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-transform: none;
+  line-height: 1;
+}
+
+.section-title {
+  font-size: var(--step-4);
+}
+
+/* The italic half of a heading always starts on its own line. */
+.section-title em,
+.contact__title em {
+  display: block;
+}
+
+.section-lede {
+  max-width: 44rem;
+  font-size: var(--step-1);
+  line-height: 1.55;
+  color: var(--fg-muted);
+}
+
+/* Oversized brush-script character used as a section watermark. */
+.watermark {
+  position: absolute;
+  z-index: 0;
+  font-family: var(--font-brush);
+  font-size: clamp(14rem, 34vw, 34rem);
+  line-height: 0.9;
+  color: var(--fg);
+  opacity: 0.045;
+  pointer-events: none;
+  user-select: none;
+  writing-mode: vertical-rl;
+}
+
+.section--solid > .container {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,21 @@
+/* Stylesheet entry point — order matters: tokens → base → layout → parts. */
+
+@import './tokens.css';
+@import './base.css';
+@import './layout.css';
+
+@import './components/buttons.css';
+@import './components/seal.css';
+@import './components/header.css';
+@import './components/overlays.css';
+@import './components/motion.css';
+
+@import './sections/hero.css';
+@import './sections/about.css';
+@import './sections/expertise.css';
+@import './sections/trade.css';
+@import './sections/experience.css';
+@import './sections/venture.css';
+@import './sections/languages.css';
+@import './sections/education.css';
+@import './sections/contact.css';
